@@ -18,9 +18,21 @@ async.
 - **Versions**: `Version` orders as PHP's `version_compare()` does
   (`1.0-beta < 1.0RC1 < 1.0 < 1.0pl1`), keeps the string as written for
   display, and serializes as that string. A leading `v` is dropped.
+- **`wp-config.php`**: `ConfigParser` is a small PHP lexer and a
+  statement scanner, not a regex: `define()`, `const` and Bedrock's
+  `Config::define()`, variables, `.` concatenation, `__DIR__`,
+  `dirname()` and the like, as far as the content, plugin and mu-plugin
+  directories, the table prefix and multisite go. A constant it cannot
+  evaluate is listed as unresolved, not guessed. It touches no files:
+  an `include` is handed back for the caller to read and feed in turn.
+  With the feature `db`, the database credentials too.
+- **Finding installs**: `discover` has the rules a walk applies, without
+  the walk: what makes a directory a root (`recognise`), the directory
+  names that hold no inventory, the drop-in file names (`DropInKind`)
+  and how far a config's includes are followed.
 - **Layout**: `layout` names the files and directories above
-  (`wp-includes/version.php`, `style.css`, `plugins`, `mu-plugins`,
-  `themes`).
+  (`wp-includes/version.php`, `wp-config.php`, `style.css`, `plugins`,
+  `mu-plugins`, `themes`).
 
 ```rust
 use wp_meta::{PluginHeaders, Version, VersionPhp};
@@ -38,13 +50,17 @@ assert_eq!(core.local_package.as_deref(), Some("fi"));
 
 ```toml
 [dependencies.wp-meta]
-git = "https://github.com/Ukko-Ylijumala/wp-meta"
-version = "0.1.0"
+git = "https://github.com/Ukko-Ylijumala/wp-meta-rs"
+version = "0.1.1"
 ```
 
 Its dependencies are regex, serde and strum.
 
 ## Version History
 
+- 0.1.1: `config` (the `wp-config.php` parser, credentials behind the
+  feature `db`), `discover` (root recognition, pruned names, drop-ins)
+  and `lossy` (paths serialized lossily), also out of wp-scanner; more
+  names in `layout`
 - 0.1.0: the header, `version.php` and version code of wp-scanner, as a
   crate of its own for knownfiles to share

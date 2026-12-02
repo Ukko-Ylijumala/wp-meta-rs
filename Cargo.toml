@@ -2,9 +2,9 @@
 name = "wp-meta"
 version = "0.1.0"
 authors = ["Mikko Tanner <mikko.tanner@gmail.com>"]
-description = "What WordPress says about itself in its files: plugin and theme headers, version.php, versions as PHP compares them"
+description = "What WordPress says about itself in its files: plugin and theme headers, version.php, wp-config.php, versions as PHP compares them"
 readme = "README.md"
-repository = "https://github.com/Ukko-Ylijumala/wp-meta"
+repository = "https://github.com/Ukko-Ylijumala/wp-meta-rs"
 license = "MIT OR Apache-2.0"
 categories = ["parser-implementations"]
 keywords = ["wordpress"]
@@ -12,6 +12,12 @@ publish = false
 edition = "2024"
 # the 2024 edition's floor
 rust-version = "1.85"
+
+[features]
+default = []
+# the database credentials of a wp-config.php (`config::DbCredentials`): only a
+# build that connects to the database carries them
+db = []
 
 # No I/O beyond reading the head of an open file, no async: the scanners build for musl
 [dependencies]
